@@ -1,0 +1,9 @@
+.git
+.github
+.dockerignore
+Dockerfile
+bin
+*.md
+*_test.go
+.DS_Store
+data
