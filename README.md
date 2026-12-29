@@ -64,6 +64,8 @@ custom connector.
 | `REDDIT_MCP_DATA_DIR` | `data` (`/data` in the image) | SQLite file with hashes of the tokens |
 | `REDDIT_SOURCE` | `auto` | |
 
+Live checks against the real archives: `go test -tags live -run Live -v .`
+
 Images for `linux/amd64` and `linux/arm64` are built and pushed to
 `ghcr.io/1lann/reddit-mcp` on every push to `main`; the run summary has the
 digest.
