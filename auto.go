@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"log"
+	"strings"
 	"sync"
 	"time"
 )
@@ -54,7 +55,7 @@ func fallback[T any](ctx context.Context, a *auto, call func(Source) (T, error))
 	if errors.As(err, &arg) {
 		return out, err
 	}
-	return out, failed("%v. (Arctic Shift is also unavailable: %v)", err, reason)
+	return out, failed("%s. (Arctic Shift is also unavailable: %v)", strings.TrimSuffix(err.Error(), "."), reason)
 }
 
 func (a *auto) Thread(ctx context.Context, q ThreadQuery) (*Result, error) {
